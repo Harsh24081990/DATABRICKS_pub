@@ -36,7 +36,17 @@ You can also compare the row count between Oracle and Databricks to validate the
 For large tables containing millions of records, use JDBC partitioning to read data in parallel.
 
 ```
-df = spark.read.format("jdbc") \    .option("url", jdbc_url) \    .option("dbtable", "EDW_SCHEMA.EMPLOYEE") \    .option("user", db_user) \    .option("password", db_password) \    .option("driver", "oracle.jdbc.OracleDriver") \    .option("partitionColumn", "EMPLOYEE_ID") \    .option("lowerBound", "1") \    .option("upperBound", "1000000") \    .option("numPartitions", "8") \    .load()
+df = spark.read.format("jdbc") \
+    .option("url", jdbc_url) \
+    .option("dbtable", "EDW_SCHEMA.EMPLOYEE") \
+    .option("user", db_user) \
+    .option("password", db_password) \
+    .option("driver", "oracle.jdbc.OracleDriver") \
+    .option("partitionColumn", "EMPLOYEE_ID") \
+    .option("lowerBound", "1") \
+    .option("upperBound", "1000000") \
+    .option("numPartitions", "8") \
+    .load()
 ```
 
 **Explanation:**
