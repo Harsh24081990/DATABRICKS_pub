@@ -3,7 +3,21 @@ To migrate data from an **on-premises Oracle EDW (Enterprise Data Warehouse)** t
 ## **1. Read data from on-prem Oracle using JDBC**
 
 ```
-jdbc_url = "jdbc:oracle:thin:@//<server>:1521/<service_name>"connection_properties = {    "user": "<username>",    "password": "<password>",    "driver": "oracle.jdbc.OracleDriver"}df = spark.read.jdbc(    url=jdbc_url,    table="EDW_SCHEMA.EMPLOYEE",    properties=connection_properties)display(df)
+jdbc_url = "jdbc:oracle:thin:@//<server>:1521/<service_name>"
+
+connection_properties = {
+    "user": "<username>",
+    "password": "<password>",
+    "driver": "oracle.jdbc.OracleDriver"
+}
+
+df = spark.read.jdbc(
+    url=jdbc_url,
+    table="EDW_SCHEMA.EMPLOYEE",
+    properties=connection_properties
+)
+
+display(df)
 ```
 
 **Explanation:**
@@ -17,7 +31,10 @@ jdbc_url = "jdbc:oracle:thin:@//<server>:1521/<service_name>"connection_properti
 ## **2. Write data into a Databricks Delta table**
 
 ```
-df.write \    .format("delta") \    .mode("overwrite") \    .saveAsTable("catalog.schema.employee")
+df.write \
+    .format("delta") \
+    .mode("overwrite") \
+    .saveAsTable("catalog.schema.employee")
 ```
 
 This creates or overwrites the Databricks table with data extracted from your on-prem Oracle EDW.
