@@ -59,22 +59,5 @@ df = spark.read.format("jdbc") \    .option("url", jdbc_url) \    .option("dbtab
 - **Data types:** Validate Oracle `NUMBER`, `DATE`, `TIMESTAMP`, `CLOB`, and other data types when converting to Delta tables.
 - **Incremental loads:** For ongoing migration or synchronization, use an appropriate change-tracking mechanism, such as a reliable last-updated column or Oracle CDC.
 
-## **6. Overall migration flow**
-
-**On-prem Oracle EDW**
-
-EDW_SCHEMA.EMPLOYEE
-
-Secure network + JDBC connection
-
-**Databricks Notebook (PySpark)**
-
-Read Oracle table into Spark DataFrame
-
-df.write.format("delta")
-
-**Databricks Delta Table**
-
-catalog.schema.employee
 
 **Important for production:** The example above is a full-load migration using `overwrite`. For very large EDW tables, consider an initial bulk load followed by incremental loads using `MERGE INTO`, rather than reloading the complete table every time.
